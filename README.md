@@ -2,8 +2,6 @@
 
 A quantitative Python pipeline evaluating **Discrete Fourier Transform (DFT)** low-pass filtering and **Realized Laplace Transform (RLT)** volatility estimation as non-destructive alternatives to standard deviation ($\pm 3\sigma$) truncation in heavy-tailed financial time series.
 
-*Based on graduate thesis research completed at Edgewood University (2025).*
-
 ---
 
 ## Motivation
