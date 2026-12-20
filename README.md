@@ -14,26 +14,29 @@ This repository benchmarks legacy $\pm 3\sigma$ truncation (**Pipeline 1**) agai
 
 ## Methodology & Mathematical Framework
 
-Evaluated on daily adjusted logarithmic returns ($r_t = \ln(P_t / P_{t-1})$) of the S&P 500 ETF (`SPY`) across three non-overlapping windows:
+Evaluated on daily adjusted logarithmic returns ($`r_t = \ln(P_t / P_{t-1})`$) of the S&P 500 ETF (`SPY`) across three non-overlapping windows:
 - **In-Sample Training:** Jan 2015 – Dec 2023 ($N = 2{,}263$ trading days)
 - **Primary Out-of-Sample Test:** Jan 2024 – Dec 2024 ($252$ trading days, low-volatility regime)
 - **Secondary Stress Test:** Jan 2025 – Jun 2025 (higher-volatility regime)
 
 ### Competing Pipelines
 
-1. **Pipeline 1 — Legacy $3\sigma$ Truncation:** Drops all observations outside $\mu \pm 3\sigma$, reducing sample size and altering chronological continuity.
+#### Pipeline 1 — Legacy $3\sigma$ Truncation
+Drops all observations outside $\mu \pm 3\sigma$, reducing sample size and altering chronological continuity.
 
-2. **Pipeline 2 — DFT Low-Pass Smoothing ($\tau = 0.10$):** Maps returns into the frequency spectrum via the Fast Fourier Transform (`scipy.fft`), zeros high-frequency components exceeding cutoff fraction $\tau$, and reconstructs a full-length series via the Inverse FFT:
+#### Pipeline 2 — DFT Low-Pass Smoothing ($\tau = 0.10$)
+Maps returns into the frequency spectrum via the Fast Fourier Transform (`scipy.fft`), zeros high-frequency components exceeding cutoff fraction $\tau$, and reconstructs a full-length series via the Inverse FFT:
 
-   ```math
-   \hat{X}_t = \frac{1}{N} \sum_{k=0}^{N-1} \mathcal{F}(X_k) H(k) e^{i \frac{2\pi}{N} k t}
-   ```
+$$
+\hat{X}_t = \frac{1}{N} \sum_{k=0}^{N-1} \mathcal{F}(X_k) H(k) e^{i \frac{2\pi}{N} k t}
+$$
 
-3. **Pipeline 3 — Realized Laplace Transform ($u = 1.0$):** Computes a jump-robust continuous volatility metric by applying negative exponential dampening to squared return increments (Todorov & Tauchen, 2012):
+#### Pipeline 3 — Realized Laplace Transform ($u = 1.0$)
+Computes a jump-robust continuous volatility metric by applying negative exponential dampening to squared return increments (Todorov & Tauchen, 2012):
 
-   ```math
-   \hat{\mathcal{L}}_t(u) = \frac{1}{N} \sum_{i=1}^{N} e^{-u (\Delta_i X)^2}
-   ```
+$$
+\hat{\mathcal{L}}_t(u) = \frac{1}{N} \sum_{i=1}^{N} e^{-u (\Delta_i X)^2}
+$$
 
 ---
 
@@ -81,7 +84,7 @@ Running `harmonic_synthesis.py` generates four diagnostic plots in `figures/`:
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/Sashavanv89/harmonic-statistical-synthesis.git
+git clone [https://github.com/Sashavanv89/harmonic-statistical-synthesis.git](https://github.com/Sashavanv89/harmonic-statistical-synthesis.git)
 cd harmonic-statistical-synthesis
 
 # 2. Create and activate a virtual environment
