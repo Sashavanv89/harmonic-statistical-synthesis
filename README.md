@@ -113,4 +113,4 @@ Because point-forecast RMSE cannot directly evaluate variance preservation, plan
 
 ## Author
 
-**Alexander Van Voorhis, MBA, MS**
+**Alexander Van Voorhis, MBA**
